@@ -1,0 +1,115 @@
+[project]
+name = "llama-factory-training"
+version = "0.1.0"
+description = "LLaMA-Factory training project for fine-tuning language models"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+requires-python = ">=3.8"
+keywords = ["llm", "fine-tuning", "llama", "training", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "llamafactory[torch,metrics]>=0.6.0",
+    "torch>=2.0.0",
+    "transformers>=4.37.0",
+    "datasets>=2.16.0",
+    "accelerate>=0.24.0",
+    "peft>=0.7.0",
+    "trl>=0.7.0",
+    "bitsandbytes>=0.41.0",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "tensorboard",
+    "pyyaml",
+    "numpy",
+    "pandas",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov",
+    "black",
+    "isort",
+    "flake8",
+    "mypy",
+]
+gpu = [
+    "deepspeed>=0.12.0",
+    "flash-attn>=2.0.0",
+]
+wandb = [
+    "wandb",
+]
+
+[project.scripts]
+train = "train:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/llama-factory-training"
+Repository = "https://github.com/yourusername/llama-factory-training.git"
+Issues = "https://github.com/yourusername/llama-factory-training/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.0.0",
+    "pytest-cov",
+    "black",
+    "isort",
+    "flake8",
+    "mypy",
+    "jupyter",
+    "ipykernel",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+addopts = "-v --cov=src --cov-report=term-missing"
